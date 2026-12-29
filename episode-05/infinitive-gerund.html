@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 05 · The One with the Infinitive & Gerund</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap">
+<style>
+:root{--wall:#75649e;--dark:#2b2140;--ink:#2a2433;--yellow:#f6c545;--red:#c9302a;--blue:#255fa5;--green:#1f7a4d;--soft:#f4f0fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:19px/1.6 "Segoe UI",Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+h1,h2,h3{font-family:"Gochi Hand","Segoe Print",cursive;font-weight:400;line-height:1.1;margin:0}
+.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:12px 24px}
+.top a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 4px 4px}
+.tabs button{flex:none;border:2px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:7px 16px;font-size:16px}
+.tabs button[aria-current=true]{background:var(--yellow);border-color:var(--yellow);color:var(--dark);font-weight:700}
+main{max-width:1120px;margin:auto;padding:32px 20px 80px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;color:#fff}
+.hero h1{font-size:clamp(46px,7vw,84px)}
+.hero p{font-size:21px;max-width:32em}
+.frame{border:16px solid var(--yellow);border-radius:28px;overflow:hidden;box-shadow:0 0 0 5px #c9962a,0 18px 40px #0005}
+.frame div{aspect-ratio:3/4;background:url(img/door.png) 0 50%/200% auto no-repeat}
+.panel{background:#fff;border-radius:22px;padding:clamp(20px,3vw,38px);margin-top:26px;box-shadow:0 12px 30px #0003}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;color:#fff}
+.head h2{font-size:clamp(40px,5.5vw,62px)}
+.head img{width:100%;height:340px;object-fit:cover;border-radius:18px;border:6px solid #fff}
+.time{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;border-radius:99px;padding:3px 14px;font-size:16px;margin-bottom:12px}
+.card h3{font-size:38px;color:var(--wall);margin:4px 0 14px}
+.count{font-size:16px;color:#665d75;font-weight:700}
+.rule{font-size:24px;font-weight:700;background:var(--soft);border-radius:12px;padding:14px 18px}
+.ex{list-style:none;padding:0;margin:18px 0;font-size:22px}
+.ex li{padding:7px 0;border-bottom:1px solid #e6e0ef}
+.ex b,.pair b,.rule b{color:var(--red)}
+.gr{border-left:6px solid var(--blue);padding:4px 16px;margin:16px 0}
+.trap{background:#fff3cf;border-radius:12px;padding:12px 18px;margin:16px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.words div{background:var(--soft);border-radius:12px;padding:12px 16px}
+.words strong{display:block;color:var(--blue);font-size:17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.pair>div{border-radius:14px;padding:16px 20px;background:#e9f3fb}
+.pair>div+div{background:#fdecea}
+.pair p{margin:6px 0}.pair .big{font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.btn{border:0;border-radius:99px;padding:13px 26px;background:var(--dark);color:#fff;font-weight:700}
+.btn.alt{background:#e6e0ef;color:var(--dark)}.btn.go{background:var(--yellow);color:var(--dark)}
+.btn:disabled{opacity:.35;cursor:default}
+.st{background-image:url(img/stickers.webp);background-repeat:no-repeat;mix-blend-mode:multiply;flex:none}
+.speak{display:flex;gap:26px;align-items:center}
+.speak h3,.quiz h3{font-size:36px;color:var(--red)}
+.q{border-top:1px solid #e0d9ea;padding:20px 0}
+.q p{font-size:21px;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{text-align:left;border:2px solid #cfc5de;background:#fff;color:var(--ink);border-radius:12px;padding:11px 16px}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:#e9f3fb}
+.opts .ok,.opts .ok[aria-pressed=true]{border-color:var(--green);background:#e2f4ea;font-weight:700}
+.opts .no,.opts .no[aria-pressed=true]{border-color:var(--red);background:#fdecea}
+.why{background:var(--soft);border-radius:12px;padding:10px 16px;margin-top:12px}
+.talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.talk button{min-height:130px;border:0;border-radius:18px;background:var(--wall);color:#fff;padding:16px;font-size:20px}
+.talk button.open{background:var(--yellow);color:var(--dark);font-weight:700}
+.warm{width:100%;border-radius:16px;display:block}
+.clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:118px;background:#fff;z-index:2;padding:8px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid #ddd5e8}th{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:760px){body{font-size:18px}.hero,.head,.pair,.opts{grid-template-columns:1fr}.frame{max-width:300px}.head img{height:240px}.speak{flex-direction:column;align-items:flex-start}.ex,.pair .big{font-size:20px}.panel{overflow-wrap:anywhere}th,td{padding:9px 5px}}
+@media print{body{background:#fff;font-size:12pt}.top,.noprint,main>section>:not(#sum){display:none!important}.panel{box-shadow:none;padding:0;margin:0}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../grammar.html">← Back to Episodes</a><nav class="tabs" id="tabs" aria-label="Lesson parts"></nav></header>
+<main id="app"></main>
+<script>
+// Sticker crops from img/stickers.webp, as x, y, width, height on a 1125 x 2000 sheet.
+const ST={couch:[345,35,395,215],frame:[770,20,330,365],fine:[765,410,345,335],eyes:[465,252,305,303],pizza:[300,920,375,240],whoop:[690,800,430,265],clothes:[380,1572,300,395],real:[15,1325,350,365]};
+const sticker=(n,px)=>{const[x,y,w,h]=ST[n];return `<div class="st" aria-hidden="true" style="width:${px}px;aspect-ratio:${w}/${h};background-size:${112500/w}% auto;background-position:${x/(1125-w)*100}% ${y/(2000-h)*100}%"></div>`};
+
+const TALK=[
+["Keep","something you <u>keep doing</u>, even though you know you shouldn’t"],
+["Put off","something you always <u>put off doing</u>"],
+["Refuse","something you would <u>refuse to do</u>, even for a lot of money"],
+["Worth","a place that is <u>worth visiting</u>"],
+["Manage","something difficult you <u>managed to do</u>"],
+["Look forward","something you are <u>looking forward to doing</u>"],
+["Can’t help","something you <u>can’t help doing</u> when you are nervous"]];
+
+// In every question the first option is the correct one; options are shuffled on screen.
+const PARTS=[
+{tab:"1 · to do",time:"15 λεπτά",title:"Monica has a plan: TO DO",sub:"Η Monica κοιτάζει μπροστά: σχέδια, αποφάσεις, στόχοι.",img:"monica.webp",alt:"Monica and Rachel looking through papers at the kitchen table",sticker:"frame",
+speak:"Tell me two things you have <b>decided to do</b> this year and one thing you have <b>failed to do</b>.",
+cards:[
+{t:"Why? To…",rule:"<b>to do</b> · <b>in order to do</b> · <b>so as not to do</b>",ex:["Rachel moved to New York <b>to start</b> a new life.","She tiptoed in <b>so as not to wake</b> Monica."],gr:"Δείχνει <strong>σκοπό</strong>: «για να…». Στην άρνηση λέμε <em>so as not to</em> ή <em>in order not to</em>."},
+{t:"Verbs with a plan",rule:"verb + <b>to do</b>",words:[["Σχέδια","decide, plan, hope, intend, promise, arrange, volunteer"],["Προσπάθεια & άρνηση","manage, attempt, fail, refuse, hesitate, neglect"],["Φαίνεται / τυχαίνει","seem, appear, tend, happen, pretend"]],ex:["Joey <b>refuses to share</b> his food.","If you <b>happen to be</b> in New York, call me."],gr:"Μάθε τα σε ομάδες, όχι σαν λίστα. <em>Happen to be</em> = «τυχαίνει να είμαι»."},
+{t:"Verb + person",rule:"allow / persuade / warn / remind / get + <b>someone to do</b>",ex:["The boss <b>allowed Rachel to leave</b> early.","Ross <b>got her to help</b> him with the couch."],gr:"Βάζουμε πρώτα το πρόσωπο και μετά <em>to do</em>. <em>Get someone to do</em> = «πείθω κάποιον να κάνει».",trap:"<strong>Χωρίς πρόσωπο</strong>, τα allow, advise, encourage παίρνουν <em>-ing</em>: They don’t allow <b>smoking</b>.",img:["rachel.webp","Rachel pouring coffee at Central Perk"]},
+{t:"Adjectives",rule:"It was kind <b>of</b> you <b>to help</b> · It was hard <b>for</b> her <b>to say</b> no",ex:["She was relieved <b>to hear</b> the news.","Would you be <b>so kind as to lend</b> me your coat?"],gr:"<em>of</em> = χαρακτηρίζω το πρόσωπο (kind, rude, polite). <em>for</em> = χαρακτηρίζω την πράξη (easy, difficult).",trap:"The exercise was difficult <b>to solve</b>, όχι <s>to be solved</s>."},
+{t:"Too / enough",rule:"<b>too</b> tired <b>to go</b> · old <b>enough to go</b> · <b>enough</b> money <b>to go</b>",ex:["The couch was <b>too big to get</b> up the stairs.","They weren’t <b>strong enough to lift</b> it."],gr:"<em>too</em> = υπερβολικά, άρα δεν γίνεται. Το <em>enough</em> μπαίνει <strong>μετά</strong> το επίθετο αλλά <strong>πριν</strong> το ουσιαστικό."},
+{t:"The last person to…",rule:"the first / last / only / youngest… + <b>to do</b>",ex:["Chandler was <b>the last person to leave</b> the café.","I don’t know <b>where to start</b>.","Is there <b>anything to eat</b>?"],gr:"Επίσης μετά από who, what, where, how (<strong>όχι why</strong>) και μετά από something, anything, nothing."},
+{t:"Only to…",rule:"action + <b>only to</b> find / discover / realise",ex:["He ran to the airport, <b>only to find</b> that her plane had left."],gr:"Απογοητευτικό αποτέλεσμα: «…μόνο και μόνο για να ανακαλύψει ότι…». Πολύ καλό και για το writing!",trap:"Χρήσιμες αρχές πρότασης: <b>To be honest</b>, … · <b>To begin with</b>, … · <b>To tell you the truth</b>, …"}],
+qs:[
+["The manager finally allowed Rachel ___ early.",["to leave","leave","leaving","left"],"allow + πρόσωπο + to do."],
+["Joey was the only one ___ the sandwich.",["to finish","finish","for finishing","to finishing"],"Μετά από the only / first / last → to do."],
+["We rushed to the theatre, ___ that the show had been cancelled.",["only to discover","only discovering to","so as to discovering","for to discover"],"only to = απογοητευτικό αποτέλεσμα."],
+["It was very generous ___ to pay for everyone.",["of him","for him","to him","by him"],"Χαρακτηρίζουμε το πρόσωπο → of."],
+["This sofa is simply too heavy ___.",["to lift","to be lifting","lifting","for lift it"],"too + επίθετο + to do."]]},
+
+{tab:"2 · do",time:"10 λεπτά",title:"Pivot! Just DO",sub:"Ο Ross δίνει εντολές: σκέτο ρήμα, χωρίς to.",img:"couch.webp",alt:"Ross, Rachel and Chandler struggling with a couch on the stairs",sticker:"couch",
+speak:"What did your parents <b>make you do</b>? What did they never <b>let you do</b>?",
+cards:[
+{t:"Would rather / had better",rule:"would rather / would sooner / had better + <b>do</b>",ex:["I’d rather <b>stay</b> in than <b>go</b> out.","You’d better <b>not move</b> that couch alone."],gr:"<em>would rather</em> = «θα προτιμούσα». <em>had better</em> = «καλά θα κάνεις να». Στην άρνηση: <strong>rather not do</strong>, χωρίς to. Το ίδιο ισχύει για can, must, should κ.λπ.",trap:"<strong>C2:</strong> αν αλλάζει το πρόσωπο, βάζουμε past: I’d rather <b>you didn’t smoke</b>."},
+{t:"Make / let / see / hear",rule:"make / let / see / hear + someone + <b>do</b>",ex:["Ross <b>made</b> them <b>carry</b> the couch.","Monica won’t <b>let</b> anyone <b>touch</b> her towels."],gr:"Ενεργητική φωνή: σκέτο ρήμα.",trap:"<strong>Στην παθητική γυρίζει το to:</strong> They were made <b>to carry</b> it. Το let γίνεται <b>was allowed to</b>."},
+{t:"Have or get?",rule:"<b>have</b> someone <b>do</b> · <b>get</b> someone <b>to do</b>",ex:["I’ll <b>have</b> the plumber <b>check</b> it.","I’ll <b>get</b> the plumber <b>to check</b> it."],gr:"Σχεδόν ίδιο νόημα, διαφορετική σύνταξη. Το <em>help</em> δέχεται και τα δύο: help me <b>(to) do</b>."},
+{t:"Why not / nothing but",rule:"why not / nothing but / except / rather than + <b>do</b>",ex:["<b>Why not go</b> to Central Perk?","He does <b>nothing but watch</b> TV."],gr:"<em>nothing but</em> = «τίποτα άλλο εκτός από». <em>rather than</em> = «αντί να»."}],
+qs:[
+["I’d rather ___ the bus than drive in this rain.",["take","to take","taking","took"],"would rather + σκέτο ρήμα."],
+["The children were made ___ for their behaviour.",["to apologise","apologise","apologising","apologised"],"make στην παθητική → to do."],
+["You had better ___ anyone about this.",["not tell","not to tell","don’t tell","not telling"],"had better not + σκέτο ρήμα."],
+["She did nothing but ___ about the food all evening.",["complain","to complain","complained","for complaining"],"nothing but + σκέτο ρήμα."],
+["We finally got the landlord ___ the heating.",["to repair","repair","repairing","repaired"],"get + πρόσωπο + to do."]]},
+
+{tab:"3 · doing",time:"15 λεπτά",title:"Joey takes it easy: DOING",sub:"Ο Joey ζει την εμπειρία: απολαμβάνω, αποφεύγω, δεν αντέχω.",img:"joey.webp",alt:"Joey relaxing in a leather recliner",sticker:"pizza",
+speak:"What do you <b>enjoy doing</b> on Sundays? What do you <b>avoid doing</b>? What is <b>not worth doing</b>?",
+cards:[
+{t:"-ing as a noun",rule:"<b>Doing</b> something is…",ex:["<b>Living</b> with friends isn’t always easy.","They <b>go shopping</b> every Saturday."],gr:"Λειτουργεί σαν ουσιαστικό: «Το να μένεις με φίλους…». Με δραστηριότητες: <em>go shopping, go swimming</em>, χωρίς to."},
+{t:"Joey verbs",rule:"verb + <b>doing</b>",words:[["Μου αρέσει / δεν αντέχω","enjoy, fancy, miss, mind, appreciate, detest, can’t stand"],["Αποφεύγω / αναβάλλω","avoid, delay, postpone, put off, prevent, risk"],["Λέω / θυμάμαι","admit, deny, suggest, recall, imagine"]],ex:["Joey <b>enjoys eating</b>, but he <b>can’t stand sharing</b>."],gr:"Μιλάμε για κάτι που ζούμε ή έχει ήδη γίνει, όχι για σχέδιο.",trap:"She suggested <b>going</b> ή She suggested <b>that we go</b>. Ποτέ <s>suggested us to go</s>."},
+{t:"After a preposition",rule:"of / in / at / about / without… + <b>doing</b>",ex:["He left <b>without paying</b>.","They <b>accused him of eating</b> the cake."],gr:"Μετά από πρόθεση το ρήμα μπαίνει <strong>πάντα σε -ing</strong>."},
+{t:"The tricky TO",rule:"look forward <b>to doing</b> · object <b>to doing</b> · be used <b>to doing</b>",ex:["I look forward <b>to meeting</b> you.","<b>When it comes to cooking</b>, Monica is the best.","The key <b>to passing</b> is practice."],gr:"Εδώ το <em>to</em> είναι <strong>πρόθεση</strong>. Ίδια ομάδα: be accustomed to, be opposed to, be averse to, in addition to.",trap:"<strong>Τεστ:</strong> αν μπορείς να βάλεις ουσιαστικό (look forward to <u>the party</u>), τότε θέλει -ing."},
+{t:"Exam phrases",rule:"it’s worth / it’s no use / there’s no point (in) + <b>doing</b>",ex:["That film isn’t <b>worth watching</b>.","I <b>couldn’t help laughing</b>.","Don’t <b>waste time worrying</b>."],gr:"<em>can’t help doing</em> = «δεν μπορώ να μην». Επίσης: be busy, feel like, spend time, have difficulty + doing.",trap:"couldn’t help <b>laughing</b> = couldn’t help but <b>laugh</b>."},
+{t:"Whose action?",rule:"Do you mind <b>opening</b>…? · Do you mind <b>my opening</b>…?",ex:["Ross objected to <b>leaving</b>. (θα έφευγε ο ίδιος)","Ross objected to <b>Rachel(’s) leaving</b>. (θα έφευγε η Rachel)"],gr:"Για άλλο πρόσωπο βάζουμε me/my, him/his, Rachel/Rachel’s πριν το -ing. Το <em>my, his</em> είναι πιο επίσημο."},
+{t:"See do or see doing?",rule:"saw him <b>cross</b> · saw him <b>crossing</b>",ex:["I saw him <b>cross</b> the street. (όλη την πράξη)","I saw him <b>crossing</b> the street. (ένα μέρος της)"],gr:"Σκέτο ρήμα = ολόκληρη η πράξη. -ing = ήταν στη μέση της πράξης."}],
+qs:[
+["In my opinion, the sequel isn’t worth ___.",["watching","to watch","watch","to be watched"],"be worth + doing."],
+["She is looking forward to ___ her grandchildren.",["seeing","see","have seen","be seeing"],"Το to είναι πρόθεση → -ing."],
+["Stop wasting your time ___ about it.",["arguing","to argue","argue","argued"],"waste time + doing."],
+["Phoebe suggested ___ a taxi.",["taking","to take","us to take","take"],"suggest + doing."],
+["I couldn’t help ___ when he fell off the chair.",["laughing","to laugh","laugh","but laughing"],"can’t help + doing, αλλά can’t help but + do."]]},
+
+{tab:"4 · to or -ing?",time:"15 λεπτά",title:"Same verb, different story",sub:"Ο Chandler σταμάτησε το κάπνισμα… ή σταμάτησε για να καπνίσει;",img:"chandler.webp",alt:"Chandler hiding with a cigarette at his desk",sticker:"whoop",
+speak:"Tell me about something you will <b>never forget doing</b>, and something you often <b>forget to do</b>.",
+cards:[
+{t:"Stop",pair:[["stop <b>doing</b>","Chandler stopped <b>smoking</b>.","Το έκοψε."],["stop <b>to do</b>","Chandler stopped <b>to smoke</b>.","Σταμάτησε κάτι άλλο για να καπνίσει."]]},
+{t:"Remember / forget",pair:[["remember <b>doing</b>","I remember <b>locking</b> the door.","Το κλείδωσα και το θυμάμαι (παρελθόν)."],["remember <b>to do</b>","Remember <b>to lock</b> the door.","Μην ξεχάσεις να κλειδώσεις (μετά)."]],gr:"Το ίδιο και με το forget: I’ll never forget <b>visiting</b> Rome · Don’t forget <b>to call</b>."},
+{t:"Regret",pair:[["regret <b>doing</b>","I regret <b>buying</b> those leather trousers.","Μετανιώνω για κάτι που έκανα."],["regret <b>to do</b>","We regret <b>to inform</b> you that…","Λυπάμαι που πρέπει να πω (επίσημο)."]],gr:"Παρόμοια: I’m sorry <b>for being</b> late · I’m sorry <b>to tell</b> you that…"},
+{t:"Try",pair:[["try <b>doing</b>","Try <b>adding</b> some salt.","Δοκίμασε, κάνε ένα πείραμα."],["try <b>to do</b>","He tried <b>to open</b> the door.","Προσπάθησε, ήταν δύσκολο."]]},
+{t:"Mean",pair:[["mean <b>doing</b>","This job means <b>getting up</b> at five.","Συνεπάγεται, σημαίνει."],["mean <b>to do</b>","I didn’t mean <b>to hurt</b> you.","Είχα σκοπό, πρόθεση."]]},
+{t:"Go on",pair:[["go on <b>doing</b>","He went on <b>talking</b> for hours.","Συνέχισε το ίδιο πράγμα."],["go on <b>to do</b>","She went on <b>to become</b> a famous chef.","Μετά προχώρησε σε κάτι νέο."]]},
+{t:"Small differences",pair:[["Γενικά: <b>doing</b>","I like <b>meeting</b> new people.","He advised <b>staying</b> at home."],["Συγκεκριμένα: <b>to do</b>","I’d like <b>to meet</b> your brother.","He advised me <b>to stay</b> at home."]],gr:"Start, begin, continue: και τα δύο είναι σωστά. Όμως: It’s starting <b>to rain</b>, όχι <s>starting raining</s>.",trap:"I’m afraid <b>of falling</b> = φοβάμαι μήπως συμβεί. I’m afraid <b>to tell</b> her = δεν τολμώ να το κάνω."}],
+qs:[
+["We were exhausted, so we stopped ___ a coffee.",["to have","having","have","had"],"Σταματήσαμε για να πιούμε καφέ → to do."],
+["I clearly remember ___ him the keys yesterday.",["giving","to give","give","to be giving"],"Ανάμνηση από το παρελθόν → -ing."],
+["We regret ___ you that your application has been rejected.",["to inform","informing","inform","having informed"],"Επίσημα κακά νέα → regret to inform."],
+["After studying law, she went on ___ a judge.",["to become","becoming","become","became"],"Επόμενο, νέο στάδιο → go on to do."],
+["Accepting the promotion would mean ___ abroad.",["moving","to move","move","moved"],"mean doing = συνεπάγεται."]]},
+
+{tab:"5 · C2 forms",time:"10 λεπτά",title:"We were on a break!",sub:"Πότε έγινε; Ποιος το έκανε; Εδώ κερδίζεις τους βαθμούς του C2.",img:"break.webp",alt:"Ross arguing on the couch at Central Perk, with the words We were on a break",sticker:"fine",
+speak:"What is something you <b>needn’t have bought</b>? What in your home <b>needs repairing</b>?",
+cards:[
+{t:"Earlier? Add HAVE",rule:"to <b>have done</b> · <b>having done</b>",ex:["Ross seems <b>to be</b> upset. (τώρα)","Ross seems <b>to have forgotten</b>. (πριν)","He denied <b>having done</b> anything wrong."],gr:"Αν η πράξη έγινε <strong>πριν</strong> από το βασικό ρήμα, βάζουμε <em>have / having</em> + past participle."},
+{t:"In progress? Add BE -ING",rule:"to <b>be doing</b> · to <b>have been doing</b>",ex:["She must <b>be sleeping</b>. (τώρα)","She must <b>have been sleeping</b>. (πριν, με διάρκεια)"],gr:"Μετά από modal φεύγει το to: must <b>have gone</b>, might <b>have been waiting</b>. Βγαίνει συχνά στο τεστ."},
+{t:"Passive forms",rule:"to <b>be done</b> · <b>being done</b> · to <b>have been done</b> · <b>having been done</b>",ex:["Joey hates <b>being ignored</b>.","She resented not <b>having been told</b>."],gr:"Ρώτησε: το κάνει ή το παθαίνει; Αν το παθαίνει, θέλουμε <em>be</em> + past participle."},
+{t:"Need",pair:[["didn’t need <b>to do</b>","I didn’t need <b>to cook</b>.","Δεν χρειαζόταν, και συνήθως δεν το έκανα."],["needn’t <b>have done</b>","I needn’t <b>have cooked</b>.","Δεν χρειαζόταν, αλλά το έκανα!"]],gr:"Το σπίτι θέλει καθάρισμα: The flat needs <b>cleaning</b> = needs <b>to be cleaned</b>.",img:["cleaning.webp","Monica vacuuming the vacuum cleaner"]},
+{t:"Dare",rule:"dare <b>you to do</b> · don’t you dare <b>do</b> · I don’t dare <b>(to) do</b>",ex:["I <b>dare you to eat</b> the whole pizza!","<b>Don’t you dare touch</b> my sandwich!"],gr:"Πρόκληση → to do. Απειλή → σκέτο ρήμα. Στην άρνηση με don’t είναι σωστά και τα δύο."}],
+qs:[
+["The thief is believed ___ the country last night.",["to have left","to leave","having left","leaving"],"Έγινε πριν → to have done."],
+["Her eyes are red. She must ___.",["have been crying","be cried","have being crying","to have cried"],"Πράξη με διάρκεια στο παρελθόν → must have been doing."],
+["He complained about ___ fairly.",["not having been treated","not have been treated","having not treated","not to be treated"],"about + -ing, παθητική και παρελθόν."],
+["You ___ a cake. Monica has already made three!",["needn’t have baked","didn’t need bake","needn’t to bake","needn’t baking"],"Το έκανες χωρίς λόγο → needn’t have done."],
+["These curtains need ___.",["washing","to wash","being washed","washed"],"need + -ing με παθητική σημασία."]]}
+];
+
+const FINAL=[
+["I’d rather ___ at home tonight, if you don’t mind.",["stay","to stay","staying","stayed"],"would rather + do."],
+["The guard wouldn’t allow the visitors ___ photographs.",["to take","take","taking","taken"],"allow + πρόσωπο + to do."],
+["Nobody answered the door. They must ___ out.",["have gone","go","to have gone","have been gone"],"Συμπέρασμα για το παρελθόν → must have done."],
+["He wastes hours ___ videos on his phone.",["watching","to watch","watch","watched"],"waste time + doing."],
+["Amelia was the first woman ___ the prize.",["to win","win","who winning","to winning"],"the first + to do."],
+["Why don’t you get your brother ___ you with the move?",["to help","help","helping","helped"],"get + πρόσωπο + to do."],
+["The museum is small, but it is well worth ___.",["visiting","to visit","visit","to be visited"],"worth + doing."],
+["When I heard the story, I couldn’t help ___ sorry for her.",["feeling","to feel","feel","felt"],"can’t help + doing."],
+["If you happen ___ my keys, let me know.",["to find","finding","find","to finding"],"happen + to do."],
+["His hands are covered in paint. He must ___ the fence.",["have been painting","be painted","have been painted","to be painting"],"Πράξη με διάρκεια πριν → must have been doing."],
+["We object to ___ like children.",["being treated","be treated","treating","have been treated"],"object to + -ing, σε παθητική."],
+["The witness was heard ___ the man’s name.",["to shout","shout","shouted","to shouting"],"hear στην παθητική → to do."],
+["Not ___ the instructions, he broke the machine.",["having read","have read","to have reading","had read"],"Έγινε πριν → having done."],
+["I’ll never forget ___ the northern lights for the first time.",["seeing","to see","see","to have seen"],"Ανάμνηση → forget doing."],
+["She climbed all the way up, only ___ that the café was closed.",["to find","finding to","for finding","find"],"only to = απογοητευτικό αποτέλεσμα."],
+["It’s no use ___ to persuade him.",["trying","to try","try","tried"],"it’s no use + doing."],
+["The minister is said ___ the documents before resigning.",["to have destroyed","to destroying","having destroyed","destroy"],"Έγινε πριν → to have done."],
+["When it comes to ___ money, she is an expert.",["saving","save","have saved","be saving"],"when it comes to + doing."],
+["You had better ___ him while he is working.",["not disturb","not to disturb","not disturbing","don’t disturb"],"had better not + do."],
+["I apologised, because I hadn’t meant ___ rude.",["to be","being","be","having been"],"mean to do = έχω σκοπό."]];
+
+const app=document.getElementById("app"),tabs=document.getElementById("tabs");
+const names=["Start",...PARTS.map(p=>p.tab),"Final test","Summary"];
+tabs.innerHTML=names.map((n,i)=>`<button type="button" data-go="${i}">${n}</button>`).join("");
+
+const cardHTML=c=>
+ (c.rule?`<div class="rule">${c.rule}</div>`:"")+
+ (c.pair?`<div class="pair">${c.pair.map(([a,b,d])=>`<div><p><strong>${a}</strong></p><p class="big">${b}</p><p>${d}</p></div>`).join("")}</div>`:"")+
+ (c.words?`<div class="words" style="margin-top:16px">${c.words.map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join("")}</div>`:"")+
+ (c.ex?`<ul class="ex">${c.ex.map(e=>`<li>${e}</li>`).join("")}</ul>`:"")+
+ (c.gr?`<div class="gr" lang="el">🇬🇷 ${c.gr}</div>`:"")+
+ (c.trap?`<div class="trap" lang="el">⚠️ ${c.trap}</div>`:"")+
+ (c.img?`<img src="img/${c.img[0]}" alt="${c.img[1]}" style="height:300px;max-width:100%;border-radius:14px">`:"");
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const quizHTML=qs=>qs.map(([q,o,w],i)=>`<div class="q" role="group" aria-label="Question ${i+1}"><p><strong>${i+1}.</strong> ${q.replace("___","______")}</p><div class="opts">${shuffle(o).map(x=>`<button type="button" aria-pressed="false" ${x===o[0]?"data-ok":""}>${x}</button>`).join("")}</div><div class="why" lang="el" hidden>${w}</div></div>`).join("");
+function reveal(q){
+ const right=!!q.querySelector("[data-ok][aria-pressed=true]");
+ q.querySelectorAll(".opts button").forEach(b=>{b.disabled=true;if("ok"in b.dataset){b.classList.add("ok");b.append(" ✓")}else if(b.getAttribute("aria-pressed")==="true"){b.classList.add("no");b.append(" ✗")}});
+ q.querySelector(".why").hidden=false;return right;
+}
+function pick(q,b){q.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+
+const pages=[
+`<div class="hero"><div><span class="time">Episode 05 · MSU-CELP C2</span><h1>The One with the Infinitive & Gerund</h1><p>To do, do or doing? One small step at a time.</p><p lang="el">Πέντε μικρά μέρη. Σε κάθε κάρτα μαθαίνουμε μόνο ένα πράγμα.</p></div><div class="frame"><div role="img" aria-label="Ross, Joey, Rachel and Phoebe peeking around a door"></div></div></div>
+<div class="panel"><div class="speak">${sticker("eyes",150)}<div><h3>Warm-up: look closely</h3><p>Something is wrong with this picture. What <b>can’t you help noticing</b>?</p></div></div><img class="warm" src="img/window.png" alt="Friends looking through the apartment window"><div class="row"><button class="btn alt" type="button" data-show>Show the answer</button><p hidden>There are two Joeys, and Chandler is missing! <b>I can’t help noticing</b> that Joey appears twice.</p></div></div>
+<div class="panel"><h3 style="font-size:36px;color:var(--red)">Tell me about…</h3><p>Choose a card and speak for 30 seconds.</p><div class="talk">${TALK.map(([a],i)=>`<button type="button" data-talk="${i}">${a}</button>`).join("")}</div></div>
+<div class="panel"><h3 style="font-size:36px;color:var(--wall)">The secret of the lesson</h3><div class="pair"><div><p class="big"><strong>Joey = <b>doing</b></strong></p><p>I enjoy <b>eating</b>. I avoid <b>working</b>.</p><p lang="el">Εμπειρία: κάτι που ζω ή έχω ζήσει.</p></div><div><p class="big"><strong>Monica = <b>to do</b></strong></p><p>I plan <b>to clean</b>. I’ve decided <b>to cook</b>.</p><p lang="el">Σχέδιο: κάτι που κοιτάζει μπροστά.</p></div></div><p class="gr" lang="el">Είναι βοήθεια για τη μνήμη, όχι απόλυτος κανόνας. Θα δούμε και εξαιρέσεις.</p><div class="row"><button class="btn go" type="button" data-go="1">Start part 1 →</button></div></div>`,
+...PARTS.map((p,i)=>`<div class="head"><div><span class="time">${p.time}</span><h2>${p.title}</h2><p lang="el">${p.sub}</p></div><img src="img/${p.img}" alt="${p.alt}"></div>
+<div class="panel card" data-deck="${i}"><div class="count"></div><h3></h3><div class="body" aria-live="polite"></div><div class="row"><button class="btn alt" type="button" data-step="-1">← Previous</button><button class="btn" type="button" data-step="1">Next →</button></div></div>
+<div class="panel speak">${sticker(p.sticker,170)}<div><h3>Your turn to speak</h3><p style="font-size:22px">${p.speak}</p></div></div>
+<div class="panel quiz" data-quiz><h3>Checkpoint</h3><p lang="el">Διάλεξε και δες αμέσως την απάντηση.</p>${quizHTML(p.qs)}<p class="score" role="status"></p><div class="row"><button class="btn go" type="button" data-go="${i+2}">Continue →</button></div></div>`),
+`<div class="panel quiz" id="final"><div class="speak">${sticker("clothes",150)}<div><h3>Final test</h3><p>20 questions · 10 minutes. Same pace as the MSU-CELP grammar section.</p><p lang="el">Οι απαντήσεις εμφανίζονται στο τέλος. Μην αφήσεις κενό: δεν χάνεις κάτι αν μαντέψεις.</p></div></div>
+<div class="row"><button class="btn go" type="button" id="begin">Start the test</button></div>
+<div id="test" hidden><div class="bar"><span class="clock" id="clock">10:00</span></div><div id="qs"></div><div class="row"><button class="btn" type="button" id="finish">Check my answers</button></div></div>
+<p id="result" role="status" style="font-size:26px;font-weight:700"></p></div>`,
+`<div class="panel" id="sum"><h2 style="font-size:46px;color:var(--wall)">All on one page</h2><table lang="el"><tr><th>Μορφή</th><th>Πότε</th><th>Παράδειγμα</th></tr>
+<tr><td><b>to do</b></td><td>σκοπός, σχέδια, too / enough, the last person, only to, happen</td><td lang="en">She was the last person to leave.</td></tr>
+<tr><td><b>someone to do</b></td><td>allow, persuade, warn, get</td><td lang="en">I got him to help me.</td></tr>
+<tr><td><b>do</b></td><td>modals, would rather, had better, make, let, why not</td><td lang="en">I’d rather not go.</td></tr>
+<tr><td><b>doing</b></td><td>enjoy, avoid, deny, suggest, μετά από πρόθεση</td><td lang="en">He left without paying.</td></tr>
+<tr><td><b>to + doing</b></td><td>look forward to, object to, be used to, when it comes to</td><td lang="en">I look forward to seeing you.</td></tr>
+<tr><td><b>φράσεις + doing</b></td><td>worth, no use, no point, can’t help, waste time</td><td lang="en">It’s worth trying.</td></tr>
+<tr><td><b>αλλάζει το νόημα</b></td><td>stop, remember, forget, regret, try, mean, go on</td><td lang="en">stop smoking / stop to smoke</td></tr>
+<tr><td><b>have done / having done</b></td><td>έγινε πριν</td><td lang="en">He seems to have left. She denied having lied.</td></tr></table>
+<div class="row noprint"><button class="btn go" type="button" onclick="print()">Print this page</button></div></div>
+<div class="panel speak">${sticker("real",190)}<div><h3>You did it!</h3><p>Before you go: say three true sentences about yourself, one with <b>to do</b>, one with <b>do</b> and one with <b>doing</b>.</p></div></div>`];
+app.innerHTML=pages.map((h,i)=>`<section data-page="${i}" hidden>${h}</section>`).join("");
+
+const pos=PARTS.map(()=>0);
+function draw(d){const i=+d.dataset.deck,cs=PARTS[i].cards,c=cs[pos[i]];
+ d.querySelector(".count").textContent=`Card ${pos[i]+1} / ${cs.length}`;d.querySelector("h3").textContent=c.t;d.querySelector(".body").innerHTML=cardHTML(c);
+ d.querySelector('[data-step="-1"]').disabled=pos[i]===0;d.querySelector('[data-step="1"]').disabled=pos[i]===cs.length-1}
+document.querySelectorAll("[data-deck]").forEach(draw);
+function go(n){document.querySelectorAll("[data-page]").forEach(s=>s.hidden=+s.dataset.page!==n);
+ tabs.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-current",i===n);if(i===n)b.scrollIntoView({block:"nearest",inline:"center"})});scrollTo(0,0)}
+
+let timer;
+const $=id=>document.getElementById(id);
+function begin(){const end=Date.now()+600000;$("result").textContent="";$("qs").innerHTML=quizHTML(FINAL);$("test").hidden=false;$("begin").hidden=true;$("finish").hidden=false;
+ const tick=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$("clock").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;if(!s)finish()};
+ clearInterval(timer);timer=setInterval(tick,500);tick()}
+function finish(){clearInterval(timer);const n=[...$("qs").children].map(reveal).filter(Boolean).length;$("finish").hidden=true;$("begin").hidden=false;$("begin").textContent="Try again";
+ $("result").textContent=`Score: ${n} / ${FINAL.length}`;$("result").scrollIntoView({block:"center"})}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go)go(+b.dataset.go);
+ else if(b.dataset.step){const d=b.closest("[data-deck]");pos[+d.dataset.deck]+=+b.dataset.step;draw(d)}
+ else if(b.dataset.talk){b.classList.add("open");b.innerHTML="Tell me about "+TALK[+b.dataset.talk][1]+"."}
+ else if("show"in b.dataset){b.nextElementSibling.hidden=false;b.hidden=true}
+ else if(b.id==="begin")begin();else if(b.id==="finish")finish();
+ else if(b.closest(".opts")){const q=b.closest(".q");pick(q,b);const z=b.closest("[data-quiz]");
+  if(z){reveal(q);const done=z.querySelectorAll(".why:not([hidden])").length,all=z.querySelectorAll(".q").length;
+   if(done===all)z.querySelector(".score").textContent=`Score: ${z.querySelectorAll(".q").length-z.querySelectorAll(".no").length} / ${all}`}}
+});
+go(0);
+// Self-check: every question needs one gap, four different options and an explanation.
+[...PARTS.flatMap(p=>p.qs),...FINAL].forEach(q=>console.assert(q[0].split("___").length===2&&new Set(q[1]).size===4&&q[2],"Bad question",q[0]));
+</script>
+</body>
+</html>
